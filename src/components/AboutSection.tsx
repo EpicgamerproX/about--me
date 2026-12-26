@@ -1,7 +1,9 @@
-import { PROFILE } from '../data/portfolio';
+import { PORTRAITS, PROFILE } from '../data/portfolio';
 import { Reveal, SectionHeader } from './Reveal';
 
 export function AboutSection() {
+  const aboutPortrait = PORTRAITS[1]; // Urban Reverie
+
   return (
     <section
       id="about"
@@ -27,19 +29,20 @@ export function AboutSection() {
               <span aria-hidden="true" className="absolute -right-px -bottom-px h-4 w-4 border-r-2 border-b-2 border-[#72FF00]" />
 
               <div className="mb-2 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.2em] text-[#929292]">
-                <span>IMG_REF // 001</span>
-                <span className="text-[#72FF00]">MONO_GRADE</span>
+                <span>{aboutPortrait.code} // DOSSIER</span>
+                <span className="text-[#72FF00]">URBAN_REVERIE</span>
               </div>
 
               <div className="relative aspect-[3/4] w-full overflow-hidden border border-[#333333] bg-[#080808]">
                 <img
-                  src="/images/achyut-editorial.webp"
-                  alt="Achyut R M seated in a dark shirt and monochrome patterned trousers holding headphones"
-                  width={1200}
-                  height={1600}
+                  src={aboutPortrait.src}
+                  alt={aboutPortrait.alt}
+                  width={aboutPortrait.width}
+                  height={aboutPortrait.height}
                   loading="lazy"
                   decoding="async"
-                  className="h-full w-full object-cover object-[50%_30%] transition-transform duration-700 hover:scale-[1.03]"
+                  style={{ objectPosition: aboutPortrait.objectPosition }}
+                  className="h-full w-full object-cover transition-transform duration-700 hover:scale-[1.03]"
                 />
                 <div
                   aria-hidden="true"

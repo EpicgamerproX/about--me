@@ -54,6 +54,70 @@ export interface ExplorationItem {
   domain: string;
 }
 
+export interface PortraitAsset {
+  id: string;
+  code: string;
+  title: string;
+  caption: string;
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  objectPosition?: string;
+  tag: string;
+}
+
+export const PORTRAITS: PortraitAsset[] = [
+  {
+    id: 'liberation-poster',
+    code: 'PLATE_01',
+    title: 'Liberation Poster',
+    caption: 'Monochrome editorial poster featuring the ON1_NARCISSISTIC_HB frame.',
+    src: '/images/me/liberation-poster.webp',
+    alt: 'Grayscale editorial poster of Achyut R M with bold Liberation typography and neon-green ON1_NARCISSISTIC_HB bounding frame',
+    width: 1086,
+    height: 1448,
+    objectPosition: 'center center',
+    tag: 'HERO // EDITORIAL',
+  },
+  {
+    id: 'urban-reverie',
+    code: 'PLATE_02',
+    title: 'Urban Reverie',
+    caption: 'Night lighting portrait — headphones, amber dial, blue rim contrast.',
+    src: '/images/me/urban-reverie.webp',
+    alt: 'Moody night portrait of Achyut R M with curly hair, headphones around his neck, and neon-blue rim lighting',
+    width: 929,
+    height: 1650,
+    objectPosition: '50% 22%',
+    tag: 'ABOUT // DOSSIER',
+  },
+  {
+    id: 'ascii-guitarist',
+    code: 'PLATE_03',
+    title: 'ASCII Glitch Guitarist',
+    caption: 'Glitch-rendered character art merging code glyphs with acoustic silhouette.',
+    src: '/images/me/ascii-guitarist.webp',
+    alt: 'ASCII glitch art portrait of Achyut R M holding a guitar under tree branches rendered in monochrome code characters',
+    width: 1086,
+    height: 1448,
+    objectPosition: 'center top',
+    tag: 'CODE × SOUND',
+  },
+  {
+    id: 'scarface-portrait',
+    code: 'PLATE_04',
+    title: 'Scarface Monochrome',
+    caption: 'High-contrast split-field poster cut with crimson display type.',
+    src: '/images/me/scarface-portrait.webp',
+    alt: 'High-contrast black-and-white Scarface-inspired poster portrait of Achyut R M leaning against a vertical post with red display typography',
+    width: 1086,
+    height: 1448,
+    objectPosition: 'center top',
+    tag: 'IDENTITY // POSTER',
+  },
+];
+
 export const PROFILE = {
   fullName: 'Achyut R M',
   shortName: 'ACHYUT',

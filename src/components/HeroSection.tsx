@@ -1,10 +1,11 @@
 import { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { ArrowDownRight } from 'lucide-react';
-import { PROFILE } from '../data/portfolio';
+import { PORTRAITS, PROFILE } from '../data/portfolio';
 import { Crosshair } from './Reveal';
 
 export function HeroSection() {
+  const heroPortrait = PORTRAITS[0]; // Liberation Poster
   const sectionRef = useRef<HTMLElement | null>(null);
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -108,18 +109,18 @@ export function HeroSection() {
               />
               <motion.img
                 style={{ scale: portraitScale }}
-                src="/images/achyut-cutout.webp"
-                alt="Monochrome editorial portrait of Achyut R M"
-                width={1019}
-                height={1400}
+                src={heroPortrait.src}
+                alt={heroPortrait.alt}
+                width={heroPortrait.width}
+                height={heroPortrait.height}
                 fetchPriority="high"
                 decoding="async"
-                className="h-full w-full object-contain object-top pt-2 contrast-110"
+                className="h-full w-full object-cover object-center"
               />
-              {/* Bottom subtle gradient mask so cutout integrates naturally */}
+              {/* Bottom subtle gradient mask to integrate into frame */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-[#080808] to-transparent"
+                className="pointer-events-none absolute inset-x-0 bottom-0 h-8 bg-gradient-to-t from-[#080808]/60 to-transparent"
               />
             </div>
 
