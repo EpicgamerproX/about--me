@@ -1,273 +1,79 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" class="dark scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#080808" />
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Achyut | Portfolio</title>
-    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+    <title>ACHYUT R M — Engineering the Unconventional</title>
+    <meta
+      name="description"
+      content="Personal portfolio of Achyut R M — Electronics and Communication Engineering student, full-stack developer, AI/ML experimenter, automation builder, and independent creator."
+    />
+    <meta name="author" content="Achyut R M" />
+    <meta
+      name="keywords"
+      content="Achyut R M, portfolio, electronics engineering, full-stack developer, AI ML, PyTorch, TensorFlow, automation, web development"
+    />
 
-        html,
-        body {
-            width: 100%;
-            height: 100%;
-        }
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="ACHYUT R M — Engineering the Unconventional" />
+    <meta
+      property="og:description"
+      content="Industrial editorial portfolio showcasing independently designed, built, and deployed web products, AI/ML experiments, automation, and hardware work."
+    />
+    <meta property="og:image" content="/images/achyut-editorial.webp" />
 
-        body {
-            /* Background image */
-            background-image: url('assets/1000091787.jpg');
-            background-size: 85%;
-            background-position: center;
-            background-repeat: no-repeat;
-            background-attachment: fixed;
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="ACHYUT R M — Engineering the Unconventional" />
+    <meta
+      name="twitter:description"
+      content="Electronics engineer in progress. Full-stack developer. Builder of independently deployed products."
+    />
+    <meta name="twitter:image" content="/images/achyut-editorial.webp" />
 
-            /* Slight blur on the bg */
-            position: relative;
-        }
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
-        /* Pseudo-element that holds the blur + dark vignette on top of the bg */
-        body::before {
-            content: '';
-            position: fixed;
-            inset: 0;
-            z-index: 0;
+    <!-- Fonts: Anton (Display), Inter (Body), JetBrains Mono (Technical) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
 
-            /* Inherit the same background so blur applies only to it */
-            background-image: url('assets/1000091787.jpg');
-            background-size: 85%;
-            background-position: center;
-            background-repeat: no-repeat;
-            background-attachment: fixed;
-
-            #cursor-blob.expanded.blackout {
-                background-color: #000;
-                mix-blend-mode: normal;
-            }
-
-            #cursor-blob.breaking {
-                background-color: #fff !important;
-                mix-blend-mode: difference !important;
-                transition: all 0.1s ease !important;
-                animation: shatterEffect 0.38s forwards;
-            }
-
-            /* Blur the photo */
-            filter: blur(6px);
-            /* Scale up slightly so blurred edges don't show white */
-            transform: scale(1.01);
-        }
-
-        /* Dark vignette layer — darkens borders, keeps center bright */
-        body::after {
-            content: '';
-            position: fixed;
-            inset: 0;
-            z-index: 1;
-            pointer-events: none;
-            background: radial-gradient(ellipse at 50% 50%,
-                    rgba(0, 0, 0, 0.0) 20%,
-                    rgba(0, 0, 0, 0.5) 60%,
-                    rgba(0, 0, 0, 0.85) 100%);
-        }
-
-        /* All page content sits above the bg layers */
-        main {
-            position: relative;
-            z-index: 2;
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-        }
-
-        .center-image {
-            position: fixed;
-            top: 50%;
-            left: 50%;
-            transform: translate(calc(-50% - 8vw), calc(-50% + 22vh));
-            width: 55vw;
-            height: auto;
-            z-index: 2;
-        }
-
-        .reveal-sub {
-            font-size: 1.5rem;
-            color: #888;
-            margin-top: 20px;
-            font-family: monospace;
-        }
-
-        .top-line {
-            position: fixed;
-            top: 220px;
-            right: 60%;
-            height: 1.5px;
-            width: 350px;
-            background: white;
-            z-index: 9999;
-            transform: scaleX(0);
-            transform-origin: right center;
-            animation: extendLine 0.8s cubic-bezier(0.4, 0, 0.2, 1) 0.2s forwards;
-        }
-
-        @keyframes extendLine {
-            from { transform: scaleX(0); }
-            to   { transform: scaleX(1); }
-        }
-
-        .top-name {
-            position: fixed;
-            top: 158px;
-            left: calc(40% - 350px);
-            font-family: 'Great Vibes', cursive;
-            font-size: 3.5rem;
-            color: white;
-            z-index: 9999;
-            opacity: 0;
-            animation: fadeIn 0.8s ease 1.1s forwards;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; }
-            to   { opacity: 1; }
-        }
-
-        .bottom-line {
-            position: fixed;
-            top: 520px;
-            left: calc(60% + 137px);
-            height: 1.5px;
-            width: 350px;
-            background: white;
-            z-index: 9999;
-            transform: scaleX(0);
-            transform-origin: left center;
-            animation: extendLine 0.8s cubic-bezier(0.4, 0, 0.2, 1) 1.4s forwards;
-        }
-
-        .bottom-name {
-            position: fixed;
-            top: 458px;
-            left: calc(60% + 137px);
-            width: 350px;
-            text-align: right;
-            font-family: 'Great Vibes', cursive;
-            font-size: 2.8rem;
-            color: white;
-            z-index: 9999;
-            opacity: 0;
-            animation: fadeIn 0.8s ease 2.3s forwards;
-        }
-
-        @media (max-width: 768px) {
-            body::before { display: none; }
-            .center-image { display: none; }
-        }
-
-        @media (max-width: 768px) {
-            h1 {
-                font-size: 3.5rem;
-                line-height: 1;
-                margin-bottom: 1.618rem;
-            }
-
-            p {
-                font-size: 1.1rem;
-                max-width: 100%;
-            }
-
-            .layer {
-                padding: 0 8vw;
-            }
-
-            .mobile-hint {
-                display: block;
-            }
-
-            .skill-sidebar {
-                width: 85%;
-                min-width: unset;
-                padding: 80px 30px 40px 30px;
-            }
-
-            #cursor-blob {
-                width: 100px;
-                height: 100px;
-            }
-
-            .pull-indicator {
-                right: 10px;
-            }
-
-            .pull-text {
-                display: none;
-            }
-
-            .spacer {
-                height: 25vh;
-            }
-
-            #final-layer h1 {
-                font-size: 8vw;
-            }
-
-            .glass-grid {
-                width: 25vw;
-            }
-
-            #project-showcase {
-                flex-direction: column;
-                justify-content: flex-start;
-                padding-top: 60px;
-                padding-bottom: 120px;
-            }
-
-            .project-card {
-                height: auto;
-                min-height: 250px;
-                margin-bottom: 20px;
-                flex: none;
-            }
-
-            .btn.fill-trigger {
-                position: relative;
-                right: auto;
-                top: auto;
-                transform: none;
-                margin-top: 20px;
-            }
-
-            .btn-drain {
-                width: 60px;
-                height: 60px;
-                bottom: 30px;
-                right: 30px;
-            }
-
-            .shutter-left,
-            .shutter-right {
-                font-size: 0.6rem;
-            }
-        }
-    </style>
-</head>
-
-<body>
-    <div class="top-line"></div>
-    <div class="top-name">Achyut</div>
-    <div class="bottom-line"></div>
-    <div class="bottom-name">78kgs , 6'2ft</div>
-    <main>
-        <img class="center-image" src="assets/20261113_184858.png" alt="Achyut">
-    </main>
-</body>
-
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Achyut R M",
+        "alternateName": "ON1_NARCISSISTIC_HB",
+        "email": "mailto:achyutrmenon@gmail.com",
+        "sameAs": ["https://www.instagram.com/on1_narcissistic_hb/"],
+        "jobTitle": "Electronics and Communication Engineering Student & Full-Stack Developer",
+        "knowsAbout": [
+          "Full-Stack Web Development",
+          "Artificial Intelligence",
+          "Machine Learning",
+          "Computer Automation",
+          "Electronics and Embedded Systems",
+          "Cybersecurity",
+          "Data Processing"
+        ]
+      }
+    </script>
+  </head>
+  <body class="bg-[#080808] text-[#F1F1F1] antialiased selection:bg-[#72FF00] selection:text-[#080808]">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[200] focus:bg-[#72FF00] focus:text-[#080808] focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:font-semibold focus:uppercase focus:tracking-widest"
+    >
+      Skip to main content
+    </a>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
 </html>
